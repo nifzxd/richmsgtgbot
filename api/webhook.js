@@ -15,7 +15,6 @@ import {
   photo,
   video,
   audio,
-  figure,
   collage,
   slideshow,
   button,
@@ -300,15 +299,12 @@ function buildRichDocument(blocks) {
       continue;
     }
     if ('figure' in item && typeof item.figure === 'object') {
-      const mediaNode = photo(item.figure.src, {
-        credit: item.figure.credit,
-        spoiler: item.figure.spoiler,
-      });
       nodes.push(
-        figure(
-          mediaNode,
-          item.figure.caption ? parseInline(item.figure.caption) : ''
-        )
+        photo(item.figure.src, {
+          caption: item.figure.caption ? parseInline(item.figure.caption) : undefined,
+          credit: item.figure.credit,
+          spoiler: item.figure.spoiler,
+        })
       );
       continue;
     }
