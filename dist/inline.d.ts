@@ -1,0 +1,40 @@
+import { Inline, InlineNode } from './core.js';
+export declare const bold: (t: Inline) => InlineNode;
+export declare const italic: (t: Inline) => InlineNode;
+export declare const underline: (t: Inline) => InlineNode;
+export declare const strike: (t: Inline) => InlineNode;
+export declare const code: (t: Inline) => InlineNode;
+export declare const marked: (t: Inline) => InlineNode;
+export declare const sub: (t: Inline) => InlineNode;
+export declare const sup: (t: Inline) => InlineNode;
+export declare const spoiler: (t: Inline) => InlineNode;
+export declare const br: () => InlineNode;
+export declare const unsafeRawInline: (input: string) => InlineNode;
+export declare const link: (t: Inline, url: string) => InlineNode;
+export declare const email: (t: Inline, address: string) => InlineNode;
+export declare const phone: (t: Inline, number: string) => InlineNode;
+export declare const userMention: (t: Inline, userId: number | string) => InlineNode;
+export declare const emoji: (emojiId: string, alt: string) => InlineNode;
+export declare const dateTime: (t: Inline, unix: number, format: string) => InlineNode;
+export declare const math: (latex: string) => InlineNode;
+export declare const anchorLink: (t: Inline, anchorName?: string) => InlineNode;
+export declare const reference: (t: Inline, name: string) => InlineNode;
+export declare const referenceLink: (t: Inline, name: string) => InlineNode;
+export type RichButtonType = 'url' | 'callback_data' | 'web_app' | 'login_url' | 'switch_inline_query' | 'switch_inline_query_current_chat' | 'switch_inline_query_chosen_chat' | 'copy_text' | 'disabled';
+export type RichButtonStyle = 'danger' | 'success' | 'primary' | 'link';
+export interface ButtonOptions {
+    type: RichButtonType;
+    style?: RichButtonStyle;
+    url?: string;
+    data?: string;
+    forwardText?: string;
+    requestWriteAccess?: boolean;
+    query?: string;
+    text?: string;
+    allowUserChats?: boolean;
+    allowBotChats?: boolean;
+    allowGroupChats?: boolean;
+    allowChannelChats?: boolean;
+}
+export declare const button: (content: Inline, options: ButtonOptions) => InlineNode;
+//# sourceMappingURL=inline.d.ts.map
